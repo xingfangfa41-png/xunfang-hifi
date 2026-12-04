@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2545b0">
+  <meta name="description" content="寻芳阁的耳机 EQ 试听工具。查找型号，用本地音乐实时调音并对比原声。">
+  <script>
+    if (window === window.parent) {
+      const settings = new URLSearchParams(location.search);
+      settings.delete("inline");
+      if (location.hash.startsWith("#eq=")) settings.set("preset", location.hash.slice(4));
+      location.replace(location.origin + "/#tune?" + settings);
+    }
+  </script>
+  <title>寻芳阁 · 耳机调音</title>
+  <link rel="icon" href="assets/xunfang-logo.jpg">
+  <link rel="stylesheet" href="studio.css">
+  <script type="module" src="studio.js"></script>
+</head>
+<body><script>if(window.parent!==window)document.body.classList.add("inline-editor")</script>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6m-3-3h6"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm18 0h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z"/></symbol>
+    <symbol id="i-bluetooth" viewBox="0 0 24 24"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></symbol>
+    <symbol id="i-usb" viewBox="0 0 24 24"><path d="M12 20V4m-3 3 3-3 3 3M12 16h3a3 3 0 0 0 3-3v-3M12 14H9a3 3 0 0 1-3-3V9"/><rect x="16" y="7" width="4" height="4" rx=".6"/><circle cx="6" cy="7" r="2"/><circle cx="12" cy="20" r="2"/></symbol>
+    <symbol id="i-jack" viewBox="0 0 24 24"><path d="m5 19 5-5m4-9 5 5m-8-2 5 5m4-9 1 1-1.1 4.1L12 17l-5-5 7.9-7.9L19 3z"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6l-5 4zm13-1a4 4 0 0 1 0 6m2.5-8.5a7.8 7.8 0 0 1 0 11"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5.8a1 1 0 0 0-1.5.9v10.6a1 1 0 0 0 1.5.9l9-5.3a1 1 0 0 0 0-1.8z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="3"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 6v5h5"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V6l11-2v11M9 9l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.25"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4m-4 4 4-4 4 4M5 16v4h14v-4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="返回寻芳阁论坛">
+        <img src="assets/xunfang-logo.jpg" width="40" height="40" alt="">
+        <span>寻芳阁</span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="/">社区</a><a class="nav-current" href="#studio">试听台</a>
+        <a href="#presets">我的预设</a>
+        <a href="#devices">连接指南</a>
+      </nav>
+      <button class="button button-outline login-button" id="login" type="button">
+        <svg class="icon"><use href="#i-login"/></svg>登录
+      </button>
+    </div>
+  </header>
+  <main class="shell" id="top">
+    <section class="hero" aria-labelledby="site-title">
+      <div class="hero-content">
+        <h1 id="site-title">耳机调音</h1>
+        <p>拖动增益即可查看曲线，无需播放音乐。EQ 仅处理本页播放的声音。</p>
+        <div class="hero-actions">
+          <button class="button button-primary" id="choose-file" type="button"><svg class="icon"><use href="#i-folder"/></svg>选择本地音乐</button>
+          <button class="button button-quiet" id="play-demo" type="button"><svg class="icon"><use href="#i-play"/></svg>播放试听片段</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace" id="studio">
+      <section class="panel response-panel" aria-labelledby="response-title">
+        <div class="panel-top">
+          <div>
+            <h2 id="response-title">频率响应</h2>
+            <div class="model-label" id="model-label">手动调音</div>
+          </div>
+          <div class="mode-toggle" role="group" aria-label="试听原声或 EQ">
+            <button id="bypass" type="button" aria-pressed="false">原声</button>
+            <button id="enable-eq" type="button" aria-pressed="true">EQ</button>
+          </div>
+        </div>
+        <div class="model-toolbar">
+          <button class="button button-outline" id="identify-usb" type="button">识别 Type-C / USB</button>
+          <button class="button button-outline model-button" id="browse-models" type="button">
+            <svg class="icon"><use href="#i-search"/></svg>查找耳机
+          </button>
+          <label class="compact-select" for="measurements">
+            <span>测量来源</span>
+            <select id="measurements" aria-label="测量来源" disabled><option>载入中</option></select>
+          </label>
+          <button class="button button-text" id="manual" type="button" title="清除型号并切回手动调音">手动调音</button>
+        </div>
+        <p id="usb-result" class="panel-caption" role="status"></p>
+        <label class="curve-view">曲线视图 <select id="curve-view"><option value="measured">实测与调后预测</option><option value="flat">以 0 dB 为基准</option></select></label>
+        <p id="chart-unavailable" hidden>当前浏览器暂时无法计算滤波响应。</p>
+        <div class="chart-wrapper" id="chart-wrapper">
+          <canvas id="response" aria-label="频率响应曲线图" role="img"></canvas>
+          <div class="chart-pointer" id="chart-pointer" hidden></div>
+        </div>
+        <div class="chart-legend" id="chart-legend" aria-label="曲线图例"></div>
+        <div class="chart-foot">
+          <p id="data-note" role="status">载入型号资料…</p>
+          <a id="data-source" target="_blank" rel="noopener noreferrer" hidden>查看原始资料</a>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel player-panel" aria-labelledby="player-title">
+          <div class="panel-top">
+            <h2 id="player-title">播放器</h2>
+            <button class="icon-button" id="pick-another" type="button" title="打开本地音乐" aria-label="打开本地音乐">
+              <svg class="icon"><use href="#i-folder"/></svg>
+            </button>
+          </div>
+          <div class="track">
+            <div class="track-art" aria-hidden="true"><svg class="icon"><use href="#i-music"/></svg></div>
+            <div class="track-info">
+              <strong id="track-name">寻芳阁试听片段</strong>
+              <span id="track-detail">内置音频</span>
+            </div>
+          </div>
+          <label class="sr-only" for="seek">播放进度</label>
+          <input id="seek" class="range seek" type="range" min="0" max="1" step=".01" value="0" disabled>
+          <div class="track-time"><span id="position">0:00</span><span id="duration">0:00</span></div>
+          <div class="transport">
+            <button type="button" class="icon-button" id="restart-track" title="回到开头" aria-label="回到开头"><svg class="icon"><use href="#i-restart"/></svg></button>
+            <button type="button" class="play-button" id="play-toggle" title="播放" aria-label="播放"><svg class="icon"><use id="play-icon" href="#i-play"/></svg></button>
+            <button type="button" class="icon-button" id="toggle-mute" title="静音" aria-label="静音" aria-pressed="false"><svg class="icon"><use href="#i-sound"/></svg></button>
+          </div>
+          <div class="volume-row">
+            <label for="volume">音量</label><input class="range" id="volume" type="range" min="0" max="100" value="50">
+            <output id="volume-value" for="volume">50%</output>
+          </div>
+          <p id="player-status" class="inline-status" role="status" hidden></p>
+          <div class="privacy-note">本地音乐留在当前设备，EQ 只作用于本页播放。</div>
+          <audio id="audio" preload="metadata" src="assets/listening-demo.mp3"></audio>
+          <input id="audio-file" type="file" accept="audio/*,.flac,.wav,.mp3,.m4a,.aac,.opus,.ogg,.aiff,.aif,.webm,.mp4" hidden>
+        </section>
+
+        <section class="panel device-panel" id="devices" aria-labelledby="device-title">
+          <div class="panel-top"><h2 id="device-title">设备连接</h2></div>
+          <div class="output-line">
+            <svg class="icon"><use href="#i-sound"/></svg>
+            <div class="output-caption"><small>当前输出</small><strong id="output-name">跟随系统输出</strong></div>
+            <button class="button button-outline" id="output-button" type="button">选择输出</button>
+          </div>
+          <div class="device-tabs" role="group" aria-label="连接方式">
+            <button type="button" data-route="bluetooth" aria-pressed="true"><svg class="icon"><use href="#i-bluetooth"/></svg>蓝牙</button>
+            <button type="button" data-route="usb" aria-pressed="false"><svg class="icon"><use href="#i-usb"/></svg>Type-C / USB</button>
+            <button type="button" data-route="jack" aria-pressed="false"><svg class="icon"><use href="#i-jack"/></svg>3.5 mm</button>
+          </div>
+          <div class="route-help" id="route-help">
+            <strong>在系统设置中配对蓝牙耳机</strong>
+            <p>配对后，在手机的媒体输出或电脑的声音设置中选中耳机，再回到这里播放。</p>
+          </div>
+          <div class="channel-test" role="group" aria-label="测试输出声道">
+            <span>声道测试</span>
+            <button class="button button-outline" data-channel="left" type="button">左声道</button>
+            <button class="button button-outline" data-channel="right" type="button">右声道</button>
+          </div>
+          <p id="device-status" class="inline-status" role="status" hidden></p>
+        </section>
+      </aside>
+
+      <section class="panel tuning-panel" aria-labelledby="tune-title">
+        <div class="panel-top">
+          <div><h2 id="tune-title">调音</h2><p class="panel-caption" id="active-preset">当前方案 · 手动调音</p></div>
+          <button class="button button-text" id="reset" type="button"><svg class="icon"><use href="#i-restart"/></svg>重置</button>
+        </div>
+        <h3>快捷调音</h3><div class="quick-tuning" id="tone-controls"></div>
+        <details id="advanced" open>
+          <summary>参数均衡器 <span id="band-count"></span><svg class="icon"><use href="#i-chev"/></svg></summary>
+          <div class="advanced-body">
+            <div class="filter-top">
+              <label class="preamp-label"><input id="auto-preamp" type="checkbox" checked> 自动预放衰减</label>
+              <label class="preamp-label" for="preamp">预放 <input id="preamp" type="number" min="-36" max="0" step=".1" value="0" disabled> dB</label>
+            </div>
+            <p class="muted" id="preamp-note">保持调音前后的音量基准一致。</p>
+            <button class="button button-outline" id="add-band" type="button"><svg class="icon"><use href="#i-plus"/></svg>添加一段</button>
+            <button class="button button-primary" id="fill-bands" type="button">补齐至 32 段</button>
+            <div id="filter-rows"></div>
+          </div>
+        </details>
+      </section>
+
+      <section class="panel presets-panel" id="presets" aria-labelledby="presets-title">
+        <div class="panel-top"><h2 id="presets-title">我的预设</h2></div>
+        <div class="presets-actions">
+          <button class="button button-primary" id="save" type="button"><svg class="icon"><use href="#i-save"/></svg>保存当前</button>
+          <button class="button button-outline" id="import" type="button"><svg class="icon"><use href="#i-upload"/></svg>导入</button>
+          <button class="button button-outline" id="export" type="button"><svg class="icon"><use href="#i-download"/></svg>导出</button>
+        </div>
+        <input id="preset-file" type="file" accept=".json,.txt,application/json,text/plain" hidden>
+        <ul class="saved-list" id="saved-presets"></ul>
+        <p class="privacy-note" id="storage-note">预设保存在此浏览器。可导出备份。</p>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span>寻芳阁 · 耳机调音</span>
+      <div><a href="https://github.com/jaakkopasanen/AutoEq" target="_blank" rel="noopener noreferrer">频响与预设来源 AutoEq</a><a href="assets/autoeq-license.txt" target="_blank" rel="noopener noreferrer">数据来源与许可</a></div>
+    </footer>
+  </main>
+
+  <dialog id="model-dialog" aria-labelledby="model-dialog-title">
+    <div class="dialog-header">
+      <h2 id="model-dialog-title">查找耳机</h2>
+      <button class="icon-button close-dialog" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <label class="search-field" for="model-search"><svg class="icon"><use href="#i-search"/></svg>
+      <input type="search" id="model-search" placeholder="搜索型号或品牌，例如 水月雨、HD 650" autocomplete="off">
+    </label>
+    <p class="muted dialog-status" id="model-count" role="status">载入索引…</p>
+    <div class="model-results" id="model-results"></div>
+  </dialog>
+
+  <dialog id="output-dialog" aria-labelledby="output-dialog-title">
+    <div class="dialog-header">
+      <h2 id="output-dialog-title">选择输出</h2>
+      <button class="icon-button close-dialog" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <p id="output-hint">先在系统设置中连接设备，网站会跟随系统的媒体输出。</p>
+    <div class="dialog-actions">
+      <button class="button button-outline" id="default-output" type="button">跟随系统输出</button>
+      <button class="button button-primary" id="native-output" type="button" hidden>从系统选择设备</button>
+    </div>
+    <div id="output-options" class="model-results"></div>
+    <p class="muted dialog-status" id="output-status" role="status"></p>
+  </dialog>
+
+  <dialog id="login-dialog" class="small-dialog" aria-labelledby="login-title">
+    <div class="dialog-header">
+      <h2 id="login-title">登录</h2>
+      <button class="icon-button close-dialog" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <p>账号登录入口已预留。现在可直接试听、调音和保存本地预设。</p>
+    <div class="dialog-actions"><button class="button button-primary close-dialog" type="button">继续试听</button></div>
+  </dialog>
+
+  <dialog id="save-dialog" class="small-dialog" aria-labelledby="save-title">
+    <form id="save-form">
+      <div class="dialog-header">
+        <h2 id="save-title">保存预设</h2>
+        <button class="icon-button close-dialog" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      <label class="field">预设名称<input id="preset-name" required maxlength="64" autocomplete="off"></label>
+      <div class="dialog-actions"><button class="button button-primary" type="submit">保存到此浏览器</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="export-dialog" class="small-dialog" aria-labelledby="export-title">
+    <div class="dialog-header">
+      <h2 id="export-title">导出预设</h2>
+      <button class="icon-button close-dialog" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <button class="export-option" type="button" data-format="json"><strong>寻芳阁 JSON</strong><span>完整备份，可在本站重新导入</span></button>
+    <button class="export-option" type="button" data-format="apo"><strong>Equalizer APO</strong><span>Windows · 参数均衡器文本</span></button>
+    <button class="export-option" type="button" data-format="wavelet"><strong>Wavelet</strong><span>Android · GraphicEQ 曲线</span></button>
+    <button class="export-option" type="button" data-format="url"><strong>复制预设链接</strong><span>分享调音参数和型号</span></button>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><div class="shell noscript">请启用 JavaScript 以播放本地音乐和调节 EQ。</div></noscript>
+</body>
+</html>
